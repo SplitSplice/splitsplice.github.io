@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#061432">
+<title>Browstation 4</title>
+<style>
+:root{--blue:#087cff;--cyan:#35c9ff;--bg:#03102c;--panel:rgba(3,18,48,.88);--text:#eef7ff;--muted:#9eb8d8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{position:relative;background:linear-gradient(135deg,#061b49 0%,#063b75 45%,#071735 100%)}
+body:before{content:"";position:absolute;inset:-20%;background:
+linear-gradient(rgba(38,151,255,.22) 1px,transparent 1px),
+linear-gradient(90deg,rgba(38,151,255,.22) 1px,transparent 1px);
+background-size:58px 58px;transform:perspective(650px) rotateX(52deg) scale(1.35) translateY(16%);transform-origin:center bottom;
+animation:gridMove 10s linear infinite;opacity:.9}
+body:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 55%,rgba(0,175,255,.28),transparent 27%),linear-gradient(90deg,transparent 0 8%,rgba(0,174,255,.18) 18%,rgba(0,174,255,.35) 25%,transparent 38% 100%);mix-blend-mode:screen;animation:wave 7s ease-in-out infinite;pointer-events:none}
+@keyframes gridMove{to{background-position:58px 58px,58px 58px}}
+@keyframes wave{0%,100%{opacity:.05;transform:translateX(34%)}25%{opacity:.8;transform:translateX(-5%)}50%{opacity:.15;transform:translateX(-45%)}75%{opacity:.75;transform:translateX(5%)}}
+.app{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;padding:3.5vh 5vw 2vh}
+header{display:flex;align-items:center;justify-content:space-between;height:13vh}
+.logo{font-size:clamp(30px,4.2vw,62px);font-weight:300;letter-spacing:2px;text-shadow:0 0 22px rgba(50,188,255,.45)}
+.clock{font-size:clamp(18px,2vw,28px);color:#d9eaff}
+main{flex:1;display:flex;align-items:center;gap:3vw;min-height:0}
+.content{flex:1;min-width:0}.subtitle{font-size:clamp(14px,1.5vw,22px);color:#9ccaff;margin:0 0 2.5vh 2px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;max-width:1000px}
+.tile{height:132px;background:linear-gradient(145deg,rgba(5,36,84,.92),rgba(3,18,48,.9));border:1px solid rgba(80,164,255,.35);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:white;transition:.12s;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.tile.big{grid-column:span 2;height:160px}.tile:hover,.tile:focus{outline:0;border-color:#44caff;box-shadow:0 0 0 3px rgba(45,184,255,.22),0 0 34px rgba(0,157,255,.65);transform:scale(1.035);background:linear-gradient(145deg,rgba(7,48,105,.98),rgba(3,22,57,.98))}
+.icon{font-size:40px;line-height:1;margin-bottom:10px}.tile.big .icon{font-size:50px}
+.name{font-size:19px}.desc{font-size:13px;color:#a7c4e4;margin-top:5px}
+.status{width:min(330px,28vw);padding:24px;background:var(--panel);border:1px solid rgba(79,157,255,.45);border-radius:14px;box-shadow:0 16px 45px rgba(0,0,0,.3)}
+.status h2{font-size:21px;font-weight:400;margin:0 0 16px}.overall{display:flex;align-items:center;gap:9px;color:#66ef85;margin-bottom:18px}.dot{width:12px;height:12px;background:#4fdb6a;border-radius:50%;box-shadow:0 0 10px #4fdb6a}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(132,180,225,.18);font-size:14px}.online{color:#7ff09a}
+.status a{display:block;text-align:center;margin-top:16px;padding:11px;border:1px solid #2c74bd;border-radius:7px;color:#cce8ff;text-decoration:none;background:rgba(13,48,95,.7)}
+footer{height:8vh;border-top:1px solid rgba(125,183,232,.16);display:flex;align-items:end;justify-content:space-between;color:#91b4da;font-size:14px;padding-top:12px}
+.hints span{margin-right:24px}.x{color:#6fc7ff}.o{color:#ff5b6e}.tri{color:#5dffa1}.sq{color:#dc73ff}
+@media(max-width:850px){.app{padding:2vh 3vw}.status{display:none}.tiles{grid-template-columns:repeat(3,1fr)}.tile.big{grid-column:span 1;height:125px}.tile{height:112px}.icon{font-size:32px}.tile.big .icon{font-size:38px}}
+@media(max-height:650px){header{height:10vh}.subtitle{margin-bottom:1.5vh}.tile{height:100px}.tile.big{height:115px}footer{height:7vh}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">Browstation 4</div><div class="clock" id="clock">--:--</div></header>
+<main>
+<section class="content">
+<p class="subtitle">Simple. Fast. PS4 optimized.</p>
+<div class="tiles">
+<a class="tile big" href="https://www.google.com/"><div class="icon">G</div><div class="name">Google</div><div class="desc">Search the Web</div></a>
+<a class="tile big" href="https://www.youtube.com/"><div class="icon">▶</div><div class="name">YouTube</div><div class="desc">Watch Videos</div></a>
+<a class="tile big" href="https://www.twitch.tv/"><div class="icon">▣</div><div class="name">Twitch</div><div class="desc">Live Streams</div></a>
+<a class="tile" href="https://status.playstation.com/"><div class="icon">◉</div><div class="name">PSN Status</div><div class="desc">Network Status</div></a>
+<a class="tile" href="https://fast.com/"><div class="icon">◌</div><div class="name">Speed Test</div><div class="desc">Test Connection</div></a>
+<a class="tile" href="https://www.google.com/search?q=weather"><div class="icon">☼</div><div class="name">Weather</div><div class="desc">Check Forecast</div></a>
+<a class="tile" href="https://news.google.com/"><div class="icon">▤</div><div class="name">News</div><div class="desc">Top Headlines</div></a>
+<a class="tile" href="https://www.reddit.com/"><div class="icon">●</div><div class="name">Reddit</div><div class="desc">Explore Reddit</div></a>
+<a class="tile" href="https://www.google.com/maps/"><div class="icon">⌖</div><div class="name">Maps</div><div class="desc">Find a Place</div></a>
+</div>
+</section>
+<aside class="status">
+<h2>PlayStation™ Network Status</h2>
+<div class="overall"><span class="dot"></span>All Services Operational</div>
+<div class="row"><span>Account Management</span><span class="online">Online</span></div>
+<div class="row"><span>Gaming & Social</span><span class="online">Online</span></div>
+<div class="row"><span>PlayStation Store</span><span class="online">Online</span></div>
+<div class="row"><span>PlayStation Video</span><span class="online">Online</span></div>
+<a href="https://status.playstation.com/">View Full Status Page</a>
+</aside>
+</main>
+<footer><div class="hints"><span><b class="x">✕</b> Enter</span><span><b class="o">○</b> Back</span><span><b class="tri">△</b> Reload</span><span><b class="sq">□</b> Favorites</span></div><div>◉ Browstation 4</div></footer>
+</div>
+<script>
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
